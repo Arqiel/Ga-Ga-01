@@ -1,0 +1,243 @@
+/* ===== 1. RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+  color: #2B283A;
+  line-height: 1.5;
+  /* ეფექტი: გვერდი ნელა "ჩნდება" ჩატვირთვისას */
+  animation: pageFadeIn 0.6s ease;
+}
+
+/* ===== 2. KEYFRAMES ანიმაციები ===== */
+
+/* გვერდის fade-in */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ბარათის ჩამოსვლა ქვემოდან */
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ლოგოს აიკონის ტრიალი */
+@keyframes logoSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== 3. HEADER ===== */
+.header {
+  background-color: #F55A5A;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  /* ეფექტი: ჩრდილი ქვემოთ, რომ header "ამოწეული" ჩანდეს */
+  box-shadow: 0 2px 8px rgba(245, 90, 90, 0.3);
+  /* ეფექტი: header ოდნავ "ჩნდება" ზემოდან */
+  animation: cardSlideUp 0.5s ease;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.logo-icon {
+  font-size: 20px;
+  display: inline-block;   /* transform-ისთვის საჭიროა */
+  transition: transform 0.3s ease;
+}
+
+/* ეფექტი: hover-ზე აიკონი ტრიალდება */
+.header-inner:hover .logo-icon {
+  animation: logoSpin 0.6s ease;
+}
+
+.logo-text {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* ===== 4. MAIN ===== */
+.main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ===== 5. CARD ===== */
+.card {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid #F0F0F0;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  /* ეფექტი: ბარათები რიგრიგობით ჩნდებიან ქვემოდან */
+  animation: cardSlideUp 0.6s ease backwards;
+}
+
+/* თითოეულ ბარათს განსხვავებული დაყოვნება — ე.წ. "stagger" ეფექტი */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+/* ეფექტი: hover-ზე ბარათი მაღლა "აწევა" და ჩრდილი ეძლევა */
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.card:last-child {
+  border-bottom: none;
+}
+
+/* ===== 6. IMAGE ===== */
+.card-img {
+  width: 125px;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  /* ეფექტი: სურათი ოდნავ იზრდება და უფრო "ცოცხალი" ხდება hover-ზე */
+}
+
+.card:hover .card-img {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+}
+
+/* ===== 7. CARD CONTENT ===== */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* meta row */
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.pin {
+  font-size: 12px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* ეფექტი: 📍 დახტის hover-ზე */
+.card-meta:hover .pin {
+  transform: translateY(-3px);
+}
+
+.country {
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #2B283A;
+}
+
+.maps-link {
+  color: #918E9B;
+  text-decoration: underline;
+  margin-left: 8px;
+  transition: color 0.3s ease, text-decoration-thickness 0.3s ease;
+}
+
+/* ეფექტი: ლინკი წითლდება და ხაზი სქელდება hover-ზე */
+.maps-link:hover {
+  color: #F55A5A;
+  text-decoration-thickness: 2px;
+}
+
+/* ეფექტი: კლავიატურით ნავიგაციისას (Tab) ჩანს ჩარჩო — accessibility */
+.maps-link:focus-visible {
+  outline: 2px solid #F55A5A;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* სათაური */
+.card-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2B283A;
+  transition: color 0.3s ease;
+}
+
+/* ეფექტი: სათაური წითლდება hover-ზე */
+.card:hover .card-title {
+  color: #F55A5A;
+}
+
+/* თარიღი */
+.card-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2B283A;
+  margin-top: 4px;
+}
+
+/* აღწერა */
+.card-desc {
+  font-size: 13px;
+  color: #2B283A;
+  line-height: 1.5;
+}
+
+/* ===== 8. RESPONSIVE ===== */
+@media (max-width: 500px) {
+  .card {
+    flex-direction: column;
+  }
+  .card-img {
+    width: 100%;
+    height: 200px;
+  }
+  .card-title {
+    font-size: 22px;
+  }
+}
+
+/* ===== 9. REDUCED MOTION — პატივი ვცეთ მომხმარებლის პრეფერენსს ===== */
+/* თუ მომხმარებელს სისტემაში გამორთული აქვს ანიმაციები, გამორთე ჩვენც */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
